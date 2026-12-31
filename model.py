@@ -16,7 +16,7 @@ def eval_rpn(tokens):
     for i in tokens:
             
         if i not in OPS:
-            if not str(i).isdigit() or len(i) != 1:
+            if not str(i).isdigit() or len(str(i)) != 1:
                 return None
             res.append(int(i))
             continue
