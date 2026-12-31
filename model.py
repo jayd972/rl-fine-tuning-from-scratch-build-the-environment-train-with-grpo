@@ -46,8 +46,8 @@ def candidates(nums):
     for a, b, c in itertools.permutations(nums):
         for o1 in OPS:
             for o2 in OPS:
-                lis.append([a, b, o1, c, o2])
-                lis.append([a, b, c, o1, o2])
+                lis.append([str(a), str(b), o1, str(c), o2])
+                lis.append([str(a), str(b), str(c), o1, o2])
 
     return lis
 
@@ -55,11 +55,14 @@ def candidates(nums):
 
 def solve(nums, target):
     res = []
+    seen = set()
+    for candidate in candidates(nums):
+        key = tuple(candidate)
 
-    if nums and eval_rpn(nums) == target:
-        res.append(nums)
-    else:
-        return None
+        if key not in seen and eval_rpn(candidate) == target:
+            res.append(candidate)
+            seen.add(key)
+
     return res
 
 # Step 3 - verify (not yet solved)
