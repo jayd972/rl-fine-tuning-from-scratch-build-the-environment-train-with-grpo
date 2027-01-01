@@ -93,8 +93,23 @@ def verify(nums, target, tokens, strict=True):
 
     return (correct, reason)
 
-# Step 4 - make_task (not yet solved)
-# TODO: implement
+# Step 4 - make_task
+import random
+
+
+def make_task(rng, lo=1, hi=9, max_target=999):
+    nums = (rng.randint(lo, hi), rng.randint(lo, hi), rng.randint(lo, hi))
+
+    candidate_list = candidates(nums)
+
+    candidate = rng.choice(candidate_list)
+
+    target = eval_rpn(candidate)
+    if 0 <= target <= max_target:
+        return (nums, target)
+    
+    else:
+        return make_task(rng, lo, hi, max_target)
 
 # Step 5 - task_split (not yet solved)
 # TODO: implement
